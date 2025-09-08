@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Halo YOLANDA</title>
+  <meta name="description" content="Halaman HTML romantis dengan nuansa religi untuk menyatakan perasaan cinta."/>
+  <style>
+    :root {
+      --bg1: #d8bfd8;
+      --bg2: #f8cdda;
+      --bg3: #e0c3fc;
+      --bg4: #a18cd1;
+      --text: #212121;
+      --card: rgba(255,255,255,0.92);
+      --accent: #5a189a;
+      --accent-2: #9d4edd;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: linear-gradient(-45deg, var(--bg1), var(--bg3), var(--bg2), var(--bg4));
+      background-size: 400% 400%;
+      animation: bgMove 16s ease infinite;
+      overflow: hidden;
+      padding: 12px;
+    }
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      width: min(720px, 100%);
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.15);
+      padding: clamp(18px, 4vw, 32px);
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .headline {
+      font-weight: 700;
+      font-size: clamp(24px, 5vw, 38px);
+      line-height: 1.2;
+      margin: 0 0 12px;
+      color: var(--accent);
+    }
+
+    .sub {
+      font-size: clamp(15px, 2.5vw, 18px);
+      opacity: 0.9;
+      margin-bottom: 16px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      position: relative;
+    }
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0,0,0,.12);
+      transition: transform 0.2s;
+      position: relative;
+    }
+    .yes {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-weight: 600;
+      z-index: 2;
+    }
+    .no {
+      background: #fff;
+      color: #444;
+      z-index: 2;
+    }
+    button:active {
+      transform: none !important;
+    }
+
+    .floaters {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .heart {
+      position: absolute;
+      font-size: 18px;
+      opacity: .85;
+      animation: floatUp linear forwards;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(20px) scale(.8); opacity: 0; }
+      to { transform: translateY(-110vh) scale(1.2); opacity: 1; }
+    }
+
+    dialog {
+      border: none;
+      border-radius: 18px;
+      width: min(520px, 92vw);
+      background: #fff;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    }
+    .dlg-head {
+      background: linear-gradient(60deg, var(--accent), var(--accent-2));
+      padding: 12px;
+      color: #fff;
+      font-weight: 700;
+      text-align: center;
+    }
+    .dlg-body { padding: 18px; font-size: 15px; line-height: 1.6; }
+    .dlg-body ul { margin: 12px 0; padding-left: 18px; }
+
+    @media (max-width: 480px) {
+      .headline { font-size: 22px; }
+      .sub { font-size: 14px; }
+      button { font-size: 14px; padding: 10px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="floaters" id="floaters" aria-hidden="true"></div>
+
+  <main class="card">
+    <h1 class="headline">Aloo... YOLANDA OLIFIA🌹</h1>
+    <p class="sub">Aku percaya setiap rasa hadir dengan izin Allah.  
+    Dengan tulus aku ingin katakan <strong>Aku Menyukaimu</strong>.</p>  
+    <h3>mmm... BTW km mau gak jadi pacarku. 💖</h3>
+
+    <div class="actions">
+      <button class="yes" id="yesBtn">InsyaAllah, iya 🌸</button>
+      <button class="no" id="noBtn">Tidak 😅</button>
+    </div>
+  </main>
+
+  <dialog id="loveDlg">
+    <div class="dlg-head">Makasih yaa OLAA💕</div>
+    <div class="dlg-body">
+      <p>Terima kasih sudah menerima perasaan ini.  
+Jujur mencintaimu itu seperti makan roti yang dicelupkan ke dalam garam,
+seperti bangun demam di malam hari
+dan meletakkan mulutku ke keran air,
+seperti membuka bingkisan berat yang tidak berlabel
+dengan penuh semangat, dengan senang hati, dengan hati-hati.
+Mencintaimu seperti terbang di atas lautan
+untuk pertama kalinya, seperti perasaan senja yang menetap
+lembut di atas Istanbul.
+Mencintaimu seperti mengatakan "Aku hidup." OLA km itu milikku LOVE YOU</p>
+      
+      <div style="text-align:right; margin-top:14px">
+        <button class="no" id="laterBtn">Tutup</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const dlg = document.getElementById('loveDlg');
+    const laterBtn = document.getElementById('laterBtn');
+
+    // animasi hati
+    (function spawnFloaters(){
+      const wrap = document.getElementById('floaters');
+      const EMOJIS = ['🤍','💜','💖','💙','💕','❤️'];
+      function dropHeart(){
+        const el = document.createElement('div');
+        el.className = 'heart';
+        el.textContent = EMOJIS[Math.floor(Math.random()*EMOJIS.length)];
+        const size = Math.random()*14 + 16;
+        el.style.fontSize = size + 'px';
+        el.style.left = Math.random()*100 + 'vw';
+        el.style.bottom = '-30px';
+        el.style.animationDuration = (Math.random()*6 + 8) + 's';
+        wrap.appendChild(el);
+        setTimeout(() => el.remove(), 12000);
+      }
+      setInterval(dropHeart, 700);
+    })();
+
+    // klik "Iya"
+    yesBtn.addEventListener('click', () => {
+      if (typeof dlg.showModal === 'function') dlg.showModal();
+      else dlg.setAttribute('open','');
+    });
+    laterBtn.addEventListener('click', () => {
+      if (typeof dlg.close === 'function') dlg.close();
+      else dlg.removeAttribute('open');
+    });
+
+    // tombol "Tidak" bergerak kalau didekati
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.floor(Math.random() * 200) - 100;
+      const y = Math.floor(Math.random() * 200) - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+  </script>
+</body>
+</html>
